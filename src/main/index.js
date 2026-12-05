@@ -16,10 +16,13 @@ function createWindow() {
     icon: path.join(__dirname, '../../resources/icon.png'),
   });
 
-  mainWindow.loadFile(path.join(__dirname, '../../dist/index.html'));
+  // Load from Vite dev server for development
+  mainWindow.loadURL('http://localhost:5173');
 
-  // Open DevTools in development (uncomment during dev)
-  mainWindow.webContents.openDevTools();
+  // Open DevTools in development
+  if (process.env.NODE_ENV === 'development') {
+    mainWindow.webContents.openDevTools();
+  }
 
   mainWindow.on('closed', () => {
     mainWindow = null;
