@@ -1,5 +1,6 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
+const http = require('http');
 
 let mainWindow;
 
@@ -18,7 +19,7 @@ function createWindow() {
   mainWindow.loadFile(path.join(__dirname, '../../dist/index.html'));
 
   // Open DevTools in development (uncomment during dev)
-  // mainWindow.webContents.openDevTools();
+  mainWindow.webContents.openDevTools();
 
   mainWindow.on('closed', () => {
     mainWindow = null;
@@ -38,5 +39,37 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit();
+  }
+});
+
+// IPC handler for LM Studio API calls
+mainWindow.webContents.on('render-process-gc', () => {});
+ipcMain.handle('call-api', async (event, data) => {
+  const apiUrl = data.apiUrl || 'http://localhost:1234/v1/chat/completions';
+  const messages = data.messages;
+
+  try {
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: '9B parameter model',
+        messages: messages,
+        temperature: 0.7,
+        max_tokens: 512,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    return result.choices[0].message;
+  } catch (error) {
+    console.error('API call error:', error);
+    return `Error connecting to LM Studio: ${error.message}`;
   }
 });

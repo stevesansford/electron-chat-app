@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import marked from 'marked';
 
 function App() {
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [selectedChatId, setSelectedChatId] = useState(null);
+  const [apiUrl, setApiUrl] = useState('http://localhost:1234/v1/chat/completions');
   const chatContainerRef = useRef(null);
 
   // Auto-scroll to bottom when messages change
@@ -31,25 +33,66 @@ function App() {
     setInputValue('');
     setIsLoading(true);
 
-    // TODO: Replace with actual API call to your local model
-    // For now, simulate a response after 1 second
-    setTimeout(() => {
-      const assistantMessage = {
+    // Get current messages for the API call
+    const allMessages = messages.length > 0 ? [
+      ...messages.map(m => ({ role: m.role, content: m.content })),
+      { role: 'user', content: inputValue },
+    ] : [{ role: 'user', content: inputValue }];
+
+    try {
+      // Use electronAPI to call the main process which handles IPC
+      const response = window.electronAPI.callAPI({
+        apiUrl: apiUrl,
+        messages: allMessages,
+      });
+
+      if (typeof response === 'string') {
+        // Error message from API
+        const errorResponse = {
+          id: (Date.now() + 1).toString(),
+          role: 'assistant',
+          content: response,
+          timestamp: new Date().toISOString(),
+        };
+        setMessages((prev) => [...prev, errorResponse]);
+      } else {
+        const assistantMessage = {
+          id: (Date.now() + 1).toString(),
+          role: 'assistant',
+          content: response,
+          timestamp: new Date().toISOString(),
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+      }
+    } catch (error) {
+      const errorMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: `This is a demo response. Connect this to your local model API!\n\nYour message: "${userMessage.content}"\n\nRemember, you're running a local 9B parameter model - perfect for experimenting!`,
+        content: `Error: ${error.message}`,
         timestamp: new Date().toISOString(),
       };
-
-      setMessages((prev) => [...prev, assistantMessage]);
+      setMessages((prev) => [...prev, errorMessage]);
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
+    }
+  };
+
+  // Render markdown content with marked
+  const renderMarkdownContent = (content, isUser = false) => {
+    if (isUser) return content.replace(/\n/g, '<br>');
+    
+    try {
+      const html = marked.parse(content);
+      return <div className="markdown-content" dangerouslySetInnerHTML={{ __html: html }} />;
+    } catch (error) {
+      return content.replace(/\n/g, '<br>');
     }
   };
 

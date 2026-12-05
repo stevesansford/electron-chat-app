@@ -8,8 +8,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dev": "concurrently \"npm run watch:main\" \"wait-on src/main/index.js --timeout 3000 && vite\"",
-    "watch:main": "tsc -p src/main --watch",
+    "dev": "concurrently \"wait-on src/main/index.js --timeout 3000 && vite\"",
     "build": "vite build",
     "preview": "vite preview"
   },

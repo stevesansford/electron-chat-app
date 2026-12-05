@@ -1,18 +1,30 @@
 # Dependencies
 node_modules/
 
-# Build output
+# Build outputs
 dist/
+build/
 
-# IDE
-.vscode/
-.idea/
+# Local LLM cache (optional - uncomment if needed)
+# .ollama/
+# models/
+
+# Wayfinder decisions and tickets
+wayfinder.md
+wayfinder/**/*
 
 # Environment
 .env
 .env.local
 
-# OS files
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
 .DS_Store
 Thumbs.db
 
