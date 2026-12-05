@@ -46,7 +46,7 @@ app.on('window-all-closed', () => {
 });
 
 // IPC handler for LM Studio API calls
-mainWindow.webContents.on('render-process-gc', () => {});
+ipcMain.handle('call-api', async (event, data) => {
 ipcMain.handle('call-api', async (event, data) => {
   const apiUrl = data.apiUrl || 'http://localhost:1234/v1/chat/completions';
   const messages = data.messages;
