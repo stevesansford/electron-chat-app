@@ -12,12 +12,14 @@ How do we manage the 65K token context window effectively given our 9B model con
 - Hybrid: keep important messages + rolling summary
 
 **2. Context window budgeting**: How to split context across:
+
 - System instructions
-- Conversation history  
+- Conversation history
 - Current input
 - Output allowance
 
 **3. Cleanup operations**: When and how to compact?
+
 - Auto-compact at threshold (e.g., 80% of 65K = 52K)
 - Manual command for urgent cleanup
 - Lazy eviction on each new message

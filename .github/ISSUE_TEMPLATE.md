@@ -6,13 +6,13 @@ This repo uses GitHub Issues for all tracking. See [AGENTS.md](../../AGENTS.md) 
 
 ### Labels
 
-| Label | Meaning |
-|-------|---------|
-| `enhancement` | New feature or request |
-| `bug` | Something isn't working |
+| Label             | Meaning                            |
+| ----------------- | ---------------------------------- |
+| `enhancement`     | New feature or request             |
+| `bug`             | Something isn't working            |
 | `ready-for-agent` | Ready for AFK agent implementation |
-| `status:blocker` | Blocks V1 release |
-| `area:core` | Core infrastructure |
+| `status:blocker`  | Blocks V1 release                  |
+| `area:core`       | Core infrastructure                |
 
 ### Creating an Issue
 

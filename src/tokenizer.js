@@ -1,6 +1,6 @@
 /**
  * Simple Tokenizer Utility
- * 
+ *
  * Provides basic token counting with fallback estimation.
  * In production, consider using tiktoken or a more sophisticated tokenizer
  * that matches your exact LLM model's tokenization scheme.
@@ -8,8 +8,8 @@
 
 // Common special tokens (approximate counts)
 const SPECIAL_TOKENS = {
-  bos: '<|begin_of_text|>', // Beginning of sequence
-  eos: '<|end_of_text|>',   // End of sequence
+  bos: "<|begin_of_text|>", // Beginning of sequence
+  eos: "<|end_of_text|>", // End of sequence
 };
 
 /**
@@ -18,7 +18,7 @@ const SPECIAL_TOKENS = {
  */
 function createTokenizer() {
   let model;
-  
+
   return {
     /**
      * Encode text to tokens (simulated)
@@ -29,18 +29,18 @@ function createTokenizer() {
         // Try using a sophisticated encoder if available
         return simulatedEncode(text);
       } catch (e) {
-        console.warn('Using fallback token estimation', e.message);
+        console.warn("Using fallback token estimation", e.message);
         return estimatedEncode(text);
       }
     },
-    
+
     /**
      * Decode tokens back to text (not implemented in basic version)
      */
     decode(tokens) {
       // Placeholder - not implemented
-      throw new Error('decode() not implemented in basic tokenizer');
-    }
+      throw new Error("decode() not implemented in basic tokenizer");
+    },
   };
 }
 
@@ -50,7 +50,7 @@ function createTokenizer() {
  */
 function simulatedEncode(text) {
   // UTF-32 approach: 1 char = 1 token (very conservative estimate)
-  return Array.from(text).map(char => char);
+  return Array.from(text).map((char) => char);
 }
 
 /**
@@ -58,13 +58,13 @@ function simulatedEncode(text) {
  * Adjust this ratio based on your actual model's tokenization
  */
 function estimatedEncode(text) {
-  const byteLength = Buffer.byteLength(text, 'utf8');
-  
+  const byteLength = Buffer.byteLength(text, "utf8");
+
   // Common ratios:
   // - GPT-style: ~3.5 bytes per token (GPT-2 BPE)
   // - Llama-style: varies by model
   // Using conservative 4 bytes/token for English
-  
+
   return Math.ceil(byteLength / 4);
 }
 
@@ -72,7 +72,7 @@ function estimatedEncode(text) {
  * Get more accurate byte count using UTF-8
  */
 function getByteLength(text) {
-  return Buffer.byteLength(text, 'utf8');
+  return Buffer.byteLength(text, "utf8");
 }
 
 module.exports = {

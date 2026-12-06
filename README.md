@@ -6,7 +6,7 @@ A simple, local-first AI chat assistant built with Electron and Vite.
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - A running local LLM instance (model server)
 - Git
 
@@ -26,6 +26,7 @@ npm start      # Production build
 ## Architecture Overview
 
 This app connects to a local language model and provides a chat interface for:
+
 - Conversing with the model
 - Managing conversation context (65K token window)
 - Saving/loading chats to disk
@@ -35,6 +36,7 @@ See [`docs/DOMAIN.md`](./docs/DOMAIN.md) for detailed architecture.
 ## Wayfinding
 
 This project uses **Wayfinder** for structured planning. Read [`wayfinder.md`](./wayfinder.md) to see:
+
 - Where we are (Decisions so far)
 - What's next (Not yet specified - the fog)
 - The destination (top of the file)

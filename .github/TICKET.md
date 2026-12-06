@@ -23,6 +23,7 @@ labels:
 **Summary**: <!-- 2-3 sentence summary of the decision -->
 
 **Implementation Details**:
+
 - Modules to build/modify: <!-- list modules, not files -->
 - Key interfaces: <!-- API contracts, data shapes -->
 - Architectural constraints: <!-- e.g., "must work offline", "no new dependencies" -->

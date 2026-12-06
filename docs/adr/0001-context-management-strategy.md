@@ -2,7 +2,7 @@
 
 **Status**: Proposed  
 **Date**: 2024-12-05  
-**Author**: Initial setup for Electron Chat App  
+**Author**: Initial setup for Electron Chat App
 
 ## Context
 
@@ -35,7 +35,7 @@ Triggered automatically before each new message if we're near the limit:
 ```javascript
 // When adding a message that would exceed threshold
 if (projectedTokens > thresholdTokens) {
-  await contextManager.compact(autoSummarize=true);
+  await contextManager.compact((autoSummarize = true));
 }
 ```
 
@@ -45,7 +45,7 @@ User-initiated cleanup for urgent situations:
 
 ```javascript
 // Clear last N messages
-contextManager.manualClear(count=10); // e.g., "clear last 10 messages"
+contextManager.manualClear((count = 10)); // e.g., "clear last 10 messages"
 
 // Or emergency reset
 contextManager.clearAll(); // Start fresh
@@ -60,7 +60,7 @@ Every request follows this pattern:
 │ System Instructions     │ (includes summary if compacted)
 ├─────────────────────────┤
 │ Message History         │ variable, oldest-first eviction
-│ - Last 20 pairs max     │ 
+│ - Last 20 pairs max     │
 ├─────────────────────────┤
 │ Current Input           │ ~100 tokens
 ├─────────────────────────┤
@@ -92,7 +92,7 @@ Total: ≤65,000 tokens
 ### Benefits
 
 - ✅ Automatic awareness of remaining context
-- ✅ Prevents OOM errors from exceeding 65K limit  
+- ✅ Prevents OOM errors from exceeding 65K limit
 - ✅ User can manually clean up when needed
 - ✅ Maintains conversation coherence with minimum pairs
 

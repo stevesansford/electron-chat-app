@@ -2,13 +2,14 @@
 
 **Status**: Accepted  
 **Date**: 2024-12-05  
-**Author**: Initial setup for Electron Chat App  
+**Author**: Initial setup for Electron Chat App
 
 ## Context
 
 We need to integrate with a local language model. Based on existing code in `src/main/index.js`, we're using **LM Studio** at `http://localhost:1234/v1/chat/completions`.
 
 Key decisions needed:
+
 1. Client type and API format
 2. Streaming vs. batch responses
 3. Error handling strategy
@@ -24,11 +25,13 @@ Key decisions needed:
 - Basic error handling (show error to user)
 
 **Pros**:
+
 - Simple, matches V1 philosophy
 - Easy to understand and debug
 - Can be extended later with streaming/retry logic
 
 **Cons**:
+
 - Higher perceived latency
 - No real-time feedback during generation
 
@@ -55,20 +58,19 @@ We will implement **simple HTTP batch mode** for V1, following this pattern:
 
 ```javascript
 const client = createLLMClientWithContext({
-  url: 'http://localhost:1234/v1/chat/completions',
+  url: "http://localhost:1234/v1/chat/completions",
   contextManager: ctx, // Optional ContextManager integration
 });
 
 // Add new user messages to context
-await ctx.addMessage({ role: 'user', content: message });
+await ctx.addMessage({ role: "user", content: message });
 
 // Generate response using current context
-const response = await client.generateWithContext([
-  { role: 'user', content: message }
-]);
+const response = await client.generateWithContext([{ role: "user", content: message }]);
 ```
 
 **Key characteristics**:
+
 - Non-streaming responses (simple batch mode)
 - Manual context management (`ctx.addMessage()`)
 - Basic error handling (throw errors, caller handles display)
@@ -94,7 +96,7 @@ client.getModels() → Promise<string[]>
 const ctx = createContextManager(systemPrompt);
 
 // Add messages to context one by one
-await ctx.addMessage({ role: 'user', content: user_message });
+await ctx.addMessage({ role: "user", content: user_message });
 const response = await client.generate([...ctx.getContextForCall().history]);
 ```
 

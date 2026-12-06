@@ -3,6 +3,7 @@
 ## Tokens
 
 A unit of text representation. For English, roughly:
+
 - 1 token ≈ ¾ word
 - Average sentence (~20 words) ≈ 25 tokens
 
@@ -21,18 +22,21 @@ Target: Keep under **80%** (≈52,000 tokens) before compacting.
 ### Rolling Window
 
 Keep only the last N messages:
+
 - Store up to 20 recent message pairs
 - Oldest-first eviction when limit reached
 
 ### Token-Aware Buffer
 
 Track actual token count, not just message count:
+
 - Allow messages until `used_tokens + new_tokens < max * 0.8`
 - More precise but requires counting
 
 ### Summary Compression
 
 Convert older conversations into system prompt instructions:
+
 ```javascript
 // Pseudocode
 const summary = summarizeMessages(oldMessages);
@@ -81,6 +85,7 @@ Total: ≤ 65,000 tokens
 ## Implementation Priority (Critical Path)
 
 **Phase 1 - Immediate (this ticket)**:
+
 - Token counting utility function
 - Context management class with:
   - `addMessage(message)` - add and auto-evict if needed
@@ -89,6 +94,7 @@ Total: ≤ 65,000 tokens
   - `manualClear(count=undefined)` - emergency clear
 
 **Phase 2 - Next**:
+
 - UI indicator showing token usage
 - Manual clear commands
 - Automatic compacting at threshold

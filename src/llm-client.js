@@ -1,16 +1,16 @@
 /**
  * LLM Client - Simple batch-mode client for LM Studio
- * 
+ *
  * Designed for V1: simple, reliable, easy to understand.
  * Streaming and advanced error recovery can be added later.
  */
 
-const http = require('http');
+const http = require("http");
 
 // Configuration
 const CONFIG = {
-  DEFAULT_URL: 'http://localhost:1234/v1/chat/completions',
-  MODEL_NAME: '9B parameter model', // Adjust based on actual model name
+  DEFAULT_URL: "http://localhost:1234/v1/chat/completions",
+  MODEL_NAME: "9B parameter model", // Adjust based on actual model name
   TEMPERATURE: 0.7,
   MAX_TOKENS: 512,
 };
@@ -23,7 +23,7 @@ function createLLMClient({ url = CONFIG.DEFAULT_URL } = {}) {
     /**
      * Generate a response given a list of messages
      * Messages should include role (user/assistant) and content
-     * 
+     *
      * @param {Array} messages - Array of {role, content} objects
      * @returns {Promise<Object>} Model's response message
      */
@@ -37,9 +37,9 @@ function createLLMClient({ url = CONFIG.DEFAULT_URL } = {}) {
         });
 
         const response = await fetch(url, {
-          method: 'POST',
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
           },
           body: body,
         });
@@ -50,16 +50,16 @@ function createLLMClient({ url = CONFIG.DEFAULT_URL } = {}) {
         }
 
         const result = await response.json();
-        
+
         // Return the model's message
         if (result.choices && result.choices.length > 0) {
           return result.choices[0].message;
         } else {
-          throw new Error('No response from model');
+          throw new Error("No response from model");
         }
       } catch (error) {
-        console.error('LLM call failed:', error.message);
-        
+        console.error("LLM call failed:", error.message);
+
         // Basic error handling - just show the error to user
         throw error;
       }
@@ -71,17 +71,17 @@ function createLLMClient({ url = CONFIG.DEFAULT_URL } = {}) {
      */
     async getModels() {
       try {
-        const url = url.replace('/chat/completions', '/models');
+        const url = url.replace("/chat/completions", "/models");
         const response = await fetch(url, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' },
+          method: "GET",
+          headers: { Accept: "application/json" },
         });
 
-        if (!response.ok) throw new Error('Failed to list models');
+        if (!response.ok) throw new Error("Failed to list models");
 
         return response.json();
       } catch (error) {
-        console.error('Failed to get model list:', error.message);
+        console.error("Failed to get model list:", error.message);
         return [];
       }
     },
@@ -91,10 +91,10 @@ function createLLMClient({ url = CONFIG.DEFAULT_URL } = {}) {
 /**
  * Create a client with ContextManager integration
  */
-function createLLMClientWithContext({ 
+function createLLMClientWithContext({
   url = CONFIG.DEFAULT_URL,
-  contextManager, 
-  systemPrompt = '' 
+  contextManager,
+  systemPrompt = "",
 } = {}) {
   const client = createLLMClient({ url });
 

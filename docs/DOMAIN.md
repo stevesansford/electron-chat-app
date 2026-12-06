@@ -26,17 +26,17 @@ A simple local-first AI chat application that runs offline, connecting to a loca
 const messages = [
   systemPrompt,
   ...recentMessages.slice(-20), // Don't exceed window
-  userMessage
-]
+  userMessage,
+];
 ```
 
 ### Error Handling
 
 ```javascript
 try {
-  await modelClient.generate(prompt)
+  await modelClient.generate(prompt);
 } catch (error) {
-  handleModelError(error, context)
+  handleModelError(error, context);
 }
 ```
 

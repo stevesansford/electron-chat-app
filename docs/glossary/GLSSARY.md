@@ -7,12 +7,14 @@ The maximum number of tokens the model can process in a single request. Our mode
 ## Token
 
 A unit of text representation. Roughly:
+
 - 1 token ≈ ¾ of a word
 - English average: 75 words = 100 tokens
 
 ## 9B Model
 
 The underlying language model we're connecting to. "9B" means approximately 9 billion parameters. This affects:
+
 - Latency per response
 - Capabilities and limitations
 - Memory requirements

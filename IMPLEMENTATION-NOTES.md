@@ -15,22 +15,22 @@ The to-spec spec addresses critical infrastructure gaps preventing V1 release:
 
 ### Core Infrastructure (Priority: Critical - V1 Required)
 
-| Module | Path | Status | Notes |
-|--------|------|--------|-------|
-| ConversationManager | `src/conversation-manager.js` | ❌ TODO | New module to implement |
-| SettingsManager | `src/settings-manager.js` | ❌ TODO | New module to implement |
-| Settings UI Component | `src/renderer/components/Settings.jsx` | ❌ TODO | New component to create |
-| ConversationList Component | `src/renderer/components/ConversationList.jsx` | ❌ TODO | New component to create |
-| IPC Handlers | `src/main/handlers.js` | ❌ TODO | Consolidate from inline handlers |
-| Token Usage Display | Inline in App.jsx | ❌ TODO | Progress bar or percentage badge |
+| Module                     | Path                                           | Status  | Notes                            |
+| -------------------------- | ---------------------------------------------- | ------- | -------------------------------- |
+| ConversationManager        | `src/conversation-manager.js`                  | ❌ TODO | New module to implement          |
+| SettingsManager            | `src/settings-manager.js`                      | ❌ TODO | New module to implement          |
+| Settings UI Component      | `src/renderer/components/Settings.jsx`         | ❌ TODO | New component to create          |
+| ConversationList Component | `src/renderer/components/ConversationList.jsx` | ❌ TODO | New component to create          |
+| IPC Handlers               | `src/main/handlers.js`                         | ❌ TODO | Consolidate from inline handlers |
+| Token Usage Display        | Inline in App.jsx                              | ❌ TODO | Progress bar or percentage badge |
 
 ### Existing Infrastructure (Priority: Done - Reference Only)
 
-| Module | Path | Status | Notes |
-|--------|------|--------|-------|
+| Module         | Path                     | Status         | Notes                         |
+| -------------- | ------------------------ | -------------- | ----------------------------- |
 | ContextManager | `src/context-manager.js` | ✅ Implemented | Already complete per ADR 0001 |
-| LLM Client | `src/llm-client.js` | ✅ Implemented | Already complete per ADR 0002 |
-| Tokenizer | `src/tokenizer.js` | ✅ Implemented | Already complete |
+| LLM Client     | `src/llm-client.js`      | ✅ Implemented | Already complete per ADR 0002 |
+| Tokenizer      | `src/tokenizer.js`       | ✅ Implemented | Already complete              |
 
 ## Implementation Order
 
@@ -39,7 +39,7 @@ The to-spec spec addresses critical infrastructure gaps preventing V1 release:
 1. **ConversationManager** (`src/conversation-manager.js`)
    - Save/load JSON files with metadata
    - List saved conversations for UI
-  
+
 2. **SettingsManager** (`src/settings-manager.js`)
    - Central configuration store
    - Sync with localStorage + memory
@@ -105,12 +105,12 @@ The spec defines these modules but they need to be written:
 
 ## Glossary Updates (from to-spec)
 
-| Term | Definition |
-|------|------------|
-| **Conversation File** | JSON file containing conversation history plus metadata |
-| **SettingsManager** | Singleton managing app configuration, synced with localStorage |
-| **IPC Handler** | Electron IPC registration in main process for renderer communication |
-| **Token Usage Display** | UI indicator showing current context window consumption percentage |
+| Term                    | Definition                                                           |
+| ----------------------- | -------------------------------------------------------------------- |
+| **Conversation File**   | JSON file containing conversation history plus metadata              |
+| **SettingsManager**     | Singleton managing app configuration, synced with localStorage       |
+| **IPC Handler**         | Electron IPC registration in main process for renderer communication |
+| **Token Usage Display** | UI indicator showing current context window consumption percentage   |
 
 ## Success Criteria Checklist
 
@@ -146,4 +146,4 @@ A v1 release is ready when all of the following are true:
 
 **Author**: Wayfinder workflow  
 **Date**: 2024-12-05  
-**Status**: In progress  
+**Status**: In progress

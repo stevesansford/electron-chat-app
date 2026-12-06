@@ -16,6 +16,7 @@ Build a simple, local AI chat assistant for interacting with local language mode
 ## Wayfinding Complete ✅
 
 The original wayfinder.md served as a planning/workspace document to:
+
 1. Flesh out the implementation approach
 2. Build consensus on features and architecture
 3. Create granular tickets for the 9B model's context window

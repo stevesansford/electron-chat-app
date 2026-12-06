@@ -28,6 +28,7 @@ Build a minimal, cohesive infrastructure layer that:
 **Responsibility**: Manage saving/loading conversations to disk
 
 **Interface**:
+
 ```javascript
 const cm = createConversationManager();
 
@@ -49,6 +50,7 @@ cm.list(directoryPath) → Array<{filename, fullPath, modifiedAt}>
 ```
 
 **Implementation Details**:
+
 - Store in JSON format with metadata header (savedAt, messageCount)
 - Filenames: `chat_YYYYMMDD_HHMMSS.json` (e.g., `chat_20241205_183000.json`)
 - Persist to app data path or dedicated `conversations/` directory
@@ -59,6 +61,7 @@ cm.list(directoryPath) → Array<{filename, fullPath, modifiedAt}>
 **Responsibility**: Central configuration store for all app settings
 
 **Interface**:
+
 ```javascript
 const sm = new SettingsManager();
 
@@ -78,6 +81,7 @@ sm.getDefaults() → Object
 ```
 
 **Implementation Details**:
+
 - Sync with browser localStorage for survival across app restarts
 - Main process IPC also persists SettingsManager singleton
 - On startup, load from localStorage and initialize singleton
@@ -87,12 +91,14 @@ sm.getDefaults() → Object
 **Responsibility**: UI form for configuring all settings
 
 **Fields**:
+
 - API URL (text input, defaults to localhost:1234)
 - Model name (dropdown from available models or manual entry)
 - Temperature slider (0.0-1.0, default 0.7)
 - Max tokens slider/number (default 512)
 
 **Behavior**:
+
 - Saves settings to localStorage and SettingsManager
 - Shows success/error feedback on save
 - Clears form after successful save
@@ -102,6 +108,7 @@ sm.getDefaults() → Object
 **Responsibility**: Sidebar panel showing saved conversations
 
 **Features**:
+
 - "Save Current" button to persist active conversation
 - List of previous conversations with file names
 - Click-to-load for restoring conversations
@@ -114,11 +121,11 @@ sm.getDefaults() → Object
 **Solution**: Create `/src/main/handlers.js` with all IPC registrations:
 
 ```javascript
-ipcMain.handle('get-settings', () => sm.getSettings());
-ipcMain.handle('save-settings', (_, settings) => sm.save(settings));
-ipcMain.handle('get-available-models', async () => await llmClient.getModels());
-ipcMain.handle('save-conversation', (_, data) => cm.save(data.messages, data.systemPrompt));
-ipcMain.handle('load-conversation', async (_, filepath) => {
+ipcMain.handle("get-settings", () => sm.getSettings());
+ipcMain.handle("save-settings", (_, settings) => sm.save(settings));
+ipcMain.handle("get-available-models", async () => await llmClient.getModels());
+ipcMain.handle("save-conversation", (_, data) => cm.save(data.messages, data.systemPrompt));
+ipcMain.handle("load-conversation", async (_, filepath) => {
   const loaded = cm.load(filepath);
   return loaded || null; // Clear current state on success
 });
@@ -131,11 +138,13 @@ ipcMain.handle('load-conversation', async (_, filepath) => {
 **Responsibility**: Show context window consumption in UI
 
 **Implementation**:
+
 - Add progress bar or percentage badge at top of chat container
 - Update automatically after each message (or on demand)
 - Show manual compact button when above 80% threshold
 
 **Interface**:
+
 ```javascript
 contextManager.getState() → {
   usedTokens: number,
@@ -149,7 +158,7 @@ contextManager.getState() → {
 
 ### Happy Path Tests
 
-1. **Save conversation**: 
+1. **Save conversation**:
    - User writes messages → clicks "Save" → file created in conversations folder
 2. **Load conversation**:
    - User clicks saved file → current chat clears → loaded messages appear
@@ -172,14 +181,16 @@ contextManager.getState() → {
 ## Implementation Priority
 
 **Phase 1 - Critical (V1 Release)**:
+
 - [x] ConversationManager module
-- [x] SettingsManager module  
+- [x] SettingsManager module
 - [x] IPC handler consolidation in `/src/main/handlers.js`
 - [x] Token usage display component
 - [ ] Settings UI component
 - [ ] Conversation list sidebar component
 
 **Phase 2 - Polish**:
+
 - Theme toggle
 - Keyboard shortcuts
 - Better error recovery
@@ -221,4 +232,4 @@ contextManager.getState() → {
 
 **Author**: Wayfinder workflow  
 **Date**: 2024-12-05  
-**Status**: Accepted, ready for implementation  
+**Status**: Accepted, ready for implementation

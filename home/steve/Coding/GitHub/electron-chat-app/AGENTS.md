@@ -27,7 +27,7 @@ A single `wayfinder.md` file at repo root serves as the map. It's already create
 Add `wayfinder:` labels to tickets:
 
 - `wayfinder:research` - AFK fact-finding (docs, APIs)
-- `wayfinder:prototype` - HITL "how should it look/behaviour"  
+- `wayfinder:prototype` - HITL "how should it look/behaviour"
 - `wayfinder:grilling` - HITL conversation with user
 - `wayfinder:task` - Manual work before decisions can be made
 
@@ -54,16 +54,16 @@ Your wayfinder setup is complete:
 
 When reviewing issues, use these triage labels to categorize work:
 
-| Label | Meaning |
-|-------|----------|
-| `bug` | Something is broken and needs fixing |
-| `enhancement` | Feature request or improvement suggestion |
-| `documentation` | Needs docs updated/added |
-| `good first issue` | Suitable for newcomers |
-| `help wanted` | Needs attention, contributors welcome |
-| `discussion` | Needs more discussion before implementation |
-| `wontfix` | Will not be addressed |
-| `duplicate` | Points to existing issue |
+| Label              | Meaning                                     |
+| ------------------ | ------------------------------------------- |
+| `bug`              | Something is broken and needs fixing        |
+| `enhancement`      | Feature request or improvement suggestion   |
+| `documentation`    | Needs docs updated/added                    |
+| `good first issue` | Suitable for newcomers                      |
+| `help wanted`      | Needs attention, contributors welcome       |
+| `discussion`       | Needs more discussion before implementation |
+| `wontfix`          | Will not be addressed                       |
+| `duplicate`        | Points to existing issue                    |
 
 Apply labels thoughtfully when reviewing issues. Don't hesitate to add additional context labels as needed.
 
@@ -81,6 +81,7 @@ docs/
 ```
 
 Each `DOMAIN.md` file should cover:
+
 - Domain purpose and boundaries
 - Key entities and relationships
 - Common patterns and anti-patterns

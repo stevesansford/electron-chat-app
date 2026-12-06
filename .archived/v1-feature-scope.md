@@ -7,6 +7,7 @@
 ## Core Features (MUST HAVE for V1)
 
 ### 1. Chat Interface
+
 - [x] Clean chat UI with user/assistant message bubbles
 - [x] Message input field with send button
 - [x] Enter key to send messages
@@ -17,6 +18,7 @@
 - [ ] Loading indicator ("Thinking...") while awaiting response
 
 ### 2. Conversation Management
+
 - [x] Single conversation context (for now)
 - [ ] Save conversation to disk (.json or .txt file)
 - [ ] Load previously saved conversations
@@ -25,6 +27,7 @@
 - [ ] Delete/archive a conversation
 
 ### 3. LLM Integration
+
 - [x] Connect to local LLM via HTTP (LM Studio at localhost:1234)
 - [ ] Configurable API URL in settings
 - [ ] Model selection dropdown (fetch available models)
@@ -35,6 +38,7 @@
 - [x] Auto-compaction at 80% threshold
 
 ### 4. Settings / Configuration
+
 - [x] API endpoint URL setting
 - [ ] Model name setting
 - [ ] Temperature control
@@ -44,6 +48,7 @@
 - [ ] Theme/dark mode toggle
 
 ### 5. Error Handling
+
 - [x] Basic error display in chat
 - [ ] User-friendly error messages (not raw stack traces)
 - [ ] Connection timeout handling
@@ -51,6 +56,7 @@
 - [ ] Network connectivity check
 
 ### 6. Window & App Lifecycle
+
 - [ ] Close window on app quit (macOS convention)
 - [x] Create window on app activation
 - [ ] Handle devtools toggle based on NODE_ENV
@@ -60,6 +66,7 @@
 ## Out of Scope for V1 (V2+)
 
 ### Chat Enhancements
+
 - Multi-turn conversation summaries before compaction
 - System prompt suggestions/templates
 - Conversation categorization/tags
@@ -67,6 +74,7 @@
 - Message pinning or favorites
 
 ### Advanced Features
+
 - Streaming responses (word-by-word)
 - Function calling / tool use
 - Knowledge base upload (PDFs, docs)
@@ -75,6 +83,7 @@
 - Multi-modal inputs (images, files)
 
 ### Platform Polish
+
 - Native menus (File, Edit, View)
 - Tray icon for background mode
 - Keyboard shortcuts list in menu
@@ -82,6 +91,7 @@
 - Auto-updater
 
 ### Analytics & Feedback
+
 - Usage statistics dashboard
 - Crash reporting
 - Feature request form
@@ -104,14 +114,14 @@ This ticket covers the critical infrastructure missing from v1:
 
 ### Implementation Notes
 
-| Feature | Module Path | Status |
-|---------|-------------|--------|
-| Conversation Manager | `src/conversation-manager.js` | ❌ Needs implementation |
-| Settings Manager | `src/settings-manager.js` | ❌ Needs implementation |
-| Settings UI Component | `src/renderer/components/Settings.jsx` | ❌ Needs implementation |
+| Feature                     | Module Path                                    | Status                  |
+| --------------------------- | ---------------------------------------------- | ----------------------- |
+| Conversation Manager        | `src/conversation-manager.js`                  | ❌ Needs implementation |
+| Settings Manager            | `src/settings-manager.js`                      | ❌ Needs implementation |
+| Settings UI Component       | `src/renderer/components/Settings.jsx`         | ❌ Needs implementation |
 | Conversation List Component | `src/renderer/components/ConversationList.jsx` | ❌ Needs implementation |
-| IPC Handlers (consolidated) | `src/main/handlers.js` | ❌ Needs implementation |
-| Token Usage Display | Inline in App.jsx or new component | ❌ Needs implementation |
+| IPC Handlers (consolidated) | `src/main/handlers.js`                         | ❌ Needs implementation |
+| Token Usage Display         | Inline in App.jsx or new component             | ❌ Needs implementation |
 
 **See Also**: [.github/ISSUES/2403-Conversation-Persistence-Settings.md](./.github/ISSUES/2403-Conversation-Persistence-Settings.md) for detailed ticket.
 
@@ -120,18 +130,21 @@ This ticket covers the critical infrastructure missing from v1:
 ## Technical Constraints & Decisions
 
 ### Architecture
+
 - **Electron**: Desktop app framework
 - **Vite**: Build tool + dev server
 - **React 18**: UI components
 - **TypeScript**: Optional (can be dropped for V1 speed)
 
 ### LLM Integration
+
 - **Protocol**: HTTP REST API (not gRPC)
 - **Streaming**: No (batch mode only)
 - **Error handling**: Best-effort, retry on simple failures
 - **Context management**: Rolling window with token awareness
 
 ### Platform
+
 - **Target OS**: macOS (primary), Windows/Linux later
 - **Node version**: 18+
 - **Local-only**: No cloud dependencies
@@ -141,6 +154,7 @@ This ticket covers the critical infrastructure missing from v1:
 ## Implementation Priority
 
 ### Phase 1: Core MVP
+
 1. ✅ Electron scaffold + IPC
 2. ✅ Chat UI with send/receive
 3. ✅ Markdown rendering
@@ -148,12 +162,14 @@ This ticket covers the critical infrastructure missing from v1:
 5. ❌ Settings UI
 
 ### Phase 2: Polish & Reliability
+
 6. ❌ Multiple chat sessions
 7. ❌ Better error handling
 8. ❌ Token usage display
 9. ❌ Window management fixes
 
 ### Phase 3: Nice-to-Have
+
 10. ❌ System prompt editor
 11. ❌ Model selector dropdown
 12. ❌ Theme toggle
@@ -164,6 +180,7 @@ This ticket covers the critical infrastructure missing from v1:
 ## Success Criteria for V1
 
 A v1 release is ready when:
+
 - [ ] User can install and run the app locally
 - [ ] User can connect to LM Studio (or similar) via settings
 - [ ] User can have a multi-turn conversation

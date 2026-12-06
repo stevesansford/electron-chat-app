@@ -5,18 +5,22 @@ How do we integrate with the local LLM (LM Studio at localhost:1234)?
 ### Decision Points
 
 **1. Client type**: HTTP vs gRPC vs direct socket connection
+
 - HTTP API matches LM Studio's existing endpoint format
 
 **2. Streaming support**: Batch mode vs streaming responses
+
 - V1: Simple batch mode, wait for full response
 - Can add streaming later in V2
 
 **3. Error handling**: How deep?
+
 - Basic: Show error message, let user retry
 - Moderate: Retry logic with exponential backoff
 - Advanced: Queue messages, persist to disk
 
 **4. Context integration**: How does this work with ContextManager?
+
 - Manual calls: Caller explicitly adds messages via `ctx.addMessage()`
 - Matches small-step philosophy and explicit control
 
@@ -24,11 +28,11 @@ How do we integrate with the local LLM (LM Studio at localhost:1234)?
 
 ```javascript
 const client = createLLMClientWithContext({
-  url: 'http://localhost:1234/v1/chat/completions',
+  url: "http://localhost:1234/v1/chat/completions",
   contextManager: ctx,
 });
 
-await ctx.addMessage({ role: 'user', content: message });
+await ctx.addMessage({ role: "user", content: message });
 const response = await client.generate([ctx.getContextForCall().history]);
 ```
 

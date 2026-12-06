@@ -3,11 +3,8 @@ dist/
 .DS_Store
 *.log
 
-# Husky
-.husky/
-
-# Pre-commit hooks (optional)
-!/.husky/pre-commit
+# Husky (tracked for CI, included in commits)
+# .husky/  # Not ignored - required for pre-commit hooks
 
 # Lint-staged config
 .lintstagedrc.json

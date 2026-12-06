@@ -77,17 +77,20 @@ All tickets are available at: https://github.com/stevesansford/electron-chat-app
 ### Modules to Build/Modify
 
 **New Module: Conversation Manager (`src/conversation-manager.js`)**
+
 - Manages saving/loading conversations to disk
 - Creates unique conversation filenames with timestamp
 - Stores messages array plus metadata (createdAt, lastModified)
 - Persists in JSON format for easy parsing and editing
 
 **New Module: Settings Manager (`src/settings-manager.js`)**
+
 - Central configuration store for all app settings
 - Provides default values + user overrides
 - Exposes read/write interface for IPC handlers
 
 **New Component: Settings Panel (`src/renderer/components/Settings.jsx`)**
+
 - UI form with fields for:
   - API URL (text input, defaults to localhost:1234)
   - Model name (dropdown from available models or manual entry)
@@ -96,6 +99,7 @@ All tickets are available at: https://github.com/stevesansford/electron-chat-app
 - Saves settings to localStorage and updates SettingsManager
 
 **New Component: Conversation List (`src/renderer/components/ConversationList.jsx`)**
+
 - Sidebar panel showing saved conversations
 - "Save Current" button to persist active conversation
 - List of previous conversations with file names
@@ -103,6 +107,7 @@ All tickets are available at: https://github.com/stevesansford/electron-chat-app
 - Delete/archive actions for each file
 
 **Modified: IPC Handlers in `src/main/index.js`**
+
 - Register handler for `get-settings` → returns current settings object
 - Register handler for `save-settings` → persists to SettingsManager + localStorage
 - Register handler for `get-available-models` → fetches and caches models from LLM server
@@ -111,6 +116,7 @@ All tickets are available at: https://github.com/stevesansford/electron-chat-app
 - Remove duplicate API call code, delegate to LLM client via IPC
 
 **Modified: Context Manager Integration**
+
 - Add token usage display component in main content area (top of chat container)
 - Show progress bar or percentage badge (e.g., "Token Usage: 41%")
 - Add manual compact button when above threshold
@@ -118,6 +124,7 @@ All tickets are available at: https://github.com/stevesansford/electron-chat-app
 ### Interfaces
 
 **SettingsManager Interface**
+
 ```javascript
 // Read current settings (with defaults for missing values)
 getSettings() → {
@@ -135,6 +142,7 @@ getDefaults() → Object
 ```
 
 **ConversationManager Interface**
+
 ```javascript
 // Save current conversation history to file
 saveConversations(
@@ -164,6 +172,7 @@ listConversations(directoryPath: string) → Array<{
 ```
 
 **IPC Handler Signatures**
+
 - `get-settings` → SettingsManager.getSettings()
 - `save-settings` → SettingsManager.save(settings)
 - `get-available-models` → llmClient.getModels() + cache
@@ -173,12 +182,14 @@ listConversations(directoryPath: string) → Array<{
 ### Architectural Decisions
 
 **1. Settings Persistence Strategy: localStorage + Memory Sync**
+
 - Settings are persisted to browser localStorage for survival across app restarts
 - Main process IPC also persists to SettingsManager singleton (in-memory for Electron main)
 - On app startup, main process loads settings from localStorage and initializes SettingsManager
 - This provides both quick access (memory) and persistence (disk)
 
 **2. Conversation Files: JSON with Metadata Header**
+
 ```json
 {
   "meta": {
@@ -187,23 +198,25 @@ listConversations(directoryPath: string) → Array<{
     "tokenUsageAtSave": 28934
   },
   "messages": [
-    {"role": "user", "content": "..."},
-    {"role": "assistant", "content": "..."}
+    { "role": "user", "content": "..." },
+    { "role": "assistant", "content": "..." }
   ]
 }
 ```
 
 **3. Conversation Filenames: Timestamped + Optional Title**
+
 - Format: `chat_YYYYMMDD_HHMMSS.json` (e.g., `chat_20241205_183000.json`)
 - Optional suffix for user-friendly titles: `chat_20241205_183000 - Code Review Discussion.json`
 - Stored in a dedicated conversations directory (e.g., `conversations/` or app data path)
 
 **4. Error Handling Pattern: Graceful Degradation**
+
 ```javascript
 try {
   // Risky operation
 } catch (error) {
-  const userMessage = `⚠️ ${error.message.replace(/^[^:]*:/, '')}`; // Strip technical prefix
+  const userMessage = `⚠️ ${error.message.replace(/^[^:]*:/, "")}`; // Strip technical prefix
   return userMessage;
 }
 ```
@@ -211,25 +224,27 @@ try {
 ### Schema Changes
 
 **New: Settings Type Shape**
+
 ```typescript
 interface AppSettings {
-  apiUrl: string;        // e.g., "http://localhost:1234/v1/chat/completions"
-  modelName: string;     // e.g., "llama-9b" or empty for auto-select
-  temperature: number;   // 0.0 - 1.0, default 0.7
-  maxTokens: number;     // e.g., 512, default
+  apiUrl: string; // e.g., "http://localhost:1234/v1/chat/completions"
+  modelName: string; // e.g., "llama-9b" or empty for auto-select
+  temperature: number; // 0.0 - 1.0, default 0.7
+  maxTokens: number; // e.g., 512, default
 }
 ```
 
 **New: Conversation File Type Shape**
+
 ```typescript
 interface SavedConversation {
   meta: {
-    savedAt: string;           // ISO timestamp
+    savedAt: string; // ISO timestamp
     messageCount: number;
     tokenUsageAtSave?: number; // Optional if not tracked
   };
   messages: Array<{
-    role: 'user' | 'assistant';
+    role: "user" | "assistant";
     content: string;
   }>;
 }
@@ -280,14 +295,14 @@ The following features are explicitly out of scope for this spec:
 
 ### File Locations Summary
 
-| Module | Path |
-|--------|------|
-| ConversationManager | `src/conversation-manager.js` |
-| SettingsManager | `src/settings-manager.js` |
-| Settings Component | `src/renderer/components/Settings.jsx` |
-| ConversationList Component | `src/renderer/components/ConversationList.jsx` |
+| Module                      | Path                                                       |
+| --------------------------- | ---------------------------------------------------------- |
+| ConversationManager         | `src/conversation-manager.js`                              |
+| SettingsManager             | `src/settings-manager.js`                                  |
+| Settings Component          | `src/renderer/components/Settings.jsx`                     |
+| ConversationList Component  | `src/renderer/components/ConversationList.jsx`             |
 | IPC Handlers (consolidated) | `src/main/handlers.js` (new file, replace inline handlers) |
-| Token Usage Display | Inline in App.jsx or new component |
+| Token Usage Display         | Inline in App.jsx or new component                         |
 
 ### Migration Notes for Existing Code
 

@@ -69,9 +69,7 @@ ipcMain.handle("call-api", async (event, data) => {
             ? data.temperature
             : SettingsManager.getSettings().temperature,
         max_tokens:
-          data.maxTokens !== undefined
-            ? data.maxTokens
-            : SettingsManager.getSettings().maxTokens,
+          data.maxTokens !== undefined ? data.maxTokens : SettingsManager.getSettings().maxTokens,
       }),
     });
 

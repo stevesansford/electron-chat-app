@@ -21,10 +21,11 @@ The OpenAI-compatible HTTP API at `/v1/chat/completions`. Supports batch and str
 Endpoint: `POST http://localhost:1234/v1/chat/completions`
 
 Body format:
+
 ```json
 {
   "model": "string",
-  "messages": [{"role": "user|assistant", "content": "string"}],
+  "messages": [{ "role": "user|assistant", "content": "string" }],
   "temperature": 0.7,
   "max_tokens": 512
 }
