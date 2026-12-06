@@ -1,6 +1,6 @@
 // Unit tests for SettingsManager
 import { describe, it, expect, beforeEach } from "vitest";
-import SettingsManager from "../settings-manager.js";
+import SettingsManager from "../../src/settings-manager.js";
 
 describe("SettingsManager", () => {
   const STORAGE_KEY = "app_settings";

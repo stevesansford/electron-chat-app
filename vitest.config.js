@@ -5,6 +5,6 @@ export default defineConfig({
     environment: "node",
     globals: true,
     setupFiles: ["tests/setup-storage.js"],
-    include: ["src/__tests__/**/*.test.{js,mjs}", "**/*.test.js"],
+    include: ["**/__tests__/**/*.test.{js,mjs}"],
   },
 });

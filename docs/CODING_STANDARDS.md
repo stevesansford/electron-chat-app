@@ -178,9 +178,36 @@ electron-chat-app/
 
 ### Test Files
 
-- **Preferred**: `__tests__/` (root level) - avoids Vite React plugin JSX parsing issues
-- **Deprecated**: `src/__tests__/` - only used for migration during transition
+- **Preferred**: `__tests__/` (root level) - uses Vitest with ES module imports
+- **Legacy**: `src/__tests__/` - only for modules that must use CommonJS exports
 - All test files use Vitest and should be in Jest-style syntax (not JSX)
+
+### Module Export Systems
+
+Tests are placed based on the module export system:
+
+**ES Modules (`__tests__/`)**:
+
+- Source file uses `import`/`export`
+- Test file uses `import` to source code
+- Located in root `__tests__/` directory
+- Example: `conversation-manager.js` + `conversation-manager.test.js`
+
+**CommonJS (`src/__tests__/`)**:
+
+- Source file uses `require`/`module.exports`
+- Vite bundles CommonJS for Node environment
+- Must stay in `src/__tests__/` due to resolution issues when moved to root
+- Example: `settings-manager.js` + `settings-manager.test.js`
+
+### Migration Path
+
+To move a test from `src/__tests__/` to `__tests__/`:
+
+1. Convert source file to ES modules (`import`/`export`)
+2. Update import paths in test (e.g., `../../src/module.js` → `../src/module.js`)
+3. Move test file to `__tests__/`
+4. Ensure no JSX is imported in the test file
 
 ### Source Files
 
