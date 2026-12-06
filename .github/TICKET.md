@@ -13,9 +13,8 @@ labels:
 
 **References**: Link to related docs, ADRs, or upstream issues
 
-- [/wayfinder.md](../../../wayfinder.md): <!-- relevant section -->
-- [/to-spec.md](../../../to-spec.md): <!-- relevant section -->
-- [docs/adr/0001-context-management-strategy.md](../../../docs/adr/0001-context-management-strategy.md)
+- [`docs/WAYFINDER.md`](../../../docs/WAYFINDER.md): <!-- relevant section -->
+- [`.archived/to-spec.md`](./.archived/to-spec.md): <!-- relevant section -->
 
 ## Decision
 

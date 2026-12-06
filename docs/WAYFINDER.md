@@ -70,4 +70,4 @@ Open [`wayfinder.md`](./wayfinder.md) and tell me which "Not yet specified" item
 See also:
 - [AGENTS.md](./AGENTS.md) - Overall agent conventions
 - [docs/DOMAIN.md](./DOMAIN.md) - Architecture and patterns
-- [docs/CONVENTIONS.md](./CONVENTIONS.md) - Development standards
+- [docs/CODING_STANDARDS.md](./CODING_STANDARDS.md) - Coding standards and patterns

@@ -3,7 +3,8 @@
 ## Navigation Pointers
 
 - **Architecture**: [`docs/DOMAIN.md`](./docs/DOMAIN.md)
-- **Coding Standards**: [`docs/CONVENTIONS.md`](./docs/CONVENTIONS.md)
+- **Core Infrastructure Spec**: [`.archived/to-spec.md`](./.archived/to-spec.md)
+- **Coding Standards**: [`docs/CODING_STANDARDS.md`](./docs/CODING_STANDARDS.md)
 - **Issue Format**: [`.github/TICKET.md`](./.github/TICKET.md)
 
 ## Issue Tracking
