@@ -1,47 +1,13 @@
-# Dependencies
 node_modules/
-
-# Build outputs
 dist/
-build/
-
-# Local LLM cache (optional - uncomment if needed)
-# .ollama/
-# models/
-
-# Wayfinder decisions and tickets
-wayfinder.md
-wayfinder/**/*
-
-# Environment
-.env
-.env.local
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
 .DS_Store
-Thumbs.db
-
-# Logs
 *.log
-npm-debug.log*
 
-# Home directory (should not be committed)
-home/steve/
-home/**/*
+# Husky
+.husky/
 
-# Electron-specific files
-.vite/
-.eslintcache
-.yarn/cache
-.yarn/unplugged
-.yarn/install-state.gz
+# Pre-commit hooks (optional)
+!/.husky/pre-commit
 
-# Local config
-local.config.*
+# Lint-staged config
+.lintstagedrc.json

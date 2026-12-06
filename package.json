@@ -8,9 +8,11 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dev": "concurrently \"wait-on src/main/index.js --timeout 3000 && vite\"",
+    "dev": "concurrently \"vite\" \"npx electron .\"",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@xterm/addon-fit": "^0.10.0",
@@ -22,9 +24,12 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.0",
     "concurrently": "^8.2.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.0.0",
     "typescript": "^5.3.0",
     "vite": "^5.0.0",
-    "wait-on": "^7.0.0"
+    "vitest": "^1.0.0"
   },
   "keywords": [],
   "repository": {
